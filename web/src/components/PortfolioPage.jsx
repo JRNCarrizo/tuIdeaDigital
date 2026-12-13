@@ -368,14 +368,6 @@ export default function PortfolioPage({ profile }) {
                   </a>
                 </li>
               )}
-              {profile.whatsapp && (
-                <li>
-                  <a href={whatsappHref} target="_blank" rel="noreferrer">
-                    <svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 0-6.9 12l-.6 3.2 3.3-.6A8 8 0 1 0 12 4z" /><path d="M9.2 10.2c.2 1.4 1.6 2.9 3.1 3.4l.8-.8c.2-.2.4-.2.6-.1l1.5.6c.2.1.3.4.2.6-.2.7-.9 1.2-1.6 1.1-2.2-.2-4.6-2.4-5.2-4.6-.2-.7.2-1.4.9-1.7.2-.1.4 0 .5.2l.6.8c.1.2.1.4-.1.5l-.3.2z" /></svg>
-                    <span><small>WhatsApp</small>Escribir ahora</span>
-                  </a>
-                </li>
-              )}
               {profile.location && (
                 <li>
                   <span>

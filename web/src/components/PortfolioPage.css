@@ -1158,7 +1158,7 @@ body::before {
 
 .colophon__facts {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin: 0;
   padding: 0;
@@ -1360,16 +1360,30 @@ body::before {
     max-width: none;
   }
 
-  .hero__actions,
   .contact__actions {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .hero__actions .cta,
   .contact__actions .cta {
     width: 100%;
     justify-content: center;
+  }
+
+  .hero__actions {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+
+  .firm .hero__actions .cta {
+    width: auto;
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 12px;
+    font-size: 14px;
+    white-space: nowrap;
   }
 
   .world {

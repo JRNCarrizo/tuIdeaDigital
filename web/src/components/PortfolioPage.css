@@ -541,7 +541,7 @@ body::before {
 }
 
 .hero h1 {
-  max-width: 12ch;
+  max-width: 18ch;
   color: #fff;
   font-size: clamp(2.6rem, 4.4vw, 4.3rem);
 }
@@ -565,7 +565,8 @@ body::before {
 
 .services .section-head p,
 .work .section-head p,
-.process .section-head p {
+.process .section-head p,
+.modality .section-head p {
   color: rgba(232, 238, 252, 0.72);
 }
 
@@ -650,6 +651,7 @@ body::before {
 .services,
 .work,
 .process,
+.modality,
 .contact {
   position: relative;
   color: #e8eefc;
@@ -663,7 +665,8 @@ body::before {
 
 .services,
 .work,
-.process {
+.process,
+.modality {
   width: 100%;
   margin-inline: 0;
   padding: 88px max(24px, calc((100% - var(--max)) / 2));
@@ -672,6 +675,7 @@ body::before {
 .services .kicker,
 .work .kicker,
 .process .kicker,
+.modality .kicker,
 .contact .kicker {
   color: #9db7ff;
 }
@@ -679,6 +683,7 @@ body::before {
 .services h2,
 .work h2,
 .process h2,
+.modality h2,
 .service-grid h3,
 .steps h3,
 .case h3 {
@@ -688,6 +693,12 @@ body::before {
 .section-head h2 {
   max-width: 16ch;
   font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+.services .section-head h2,
+.process .section-head h2,
+.modality .section-head h2 {
+  max-width: 36rem;
 }
 
 .section-head p:last-child {
@@ -1018,12 +1029,12 @@ body::before {
 }
 
 .contact h2 {
-  max-width: 16ch;
+  max-width: 40rem;
   font-size: clamp(2rem, 4vw, 3.2rem);
 }
 
 .contact__lead {
-  max-width: 36rem;
+  max-width: 46rem;
   margin: 14px 0 0;
   color: rgba(255, 255, 255, 0.72);
 }
@@ -1070,29 +1081,123 @@ body::before {
 
 .colophon {
   display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 12px;
-  padding: 18px 0 28px;
-  color: rgba(215, 230, 255, 0.5);
-  font-size: 13px;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 64px;
+  padding: 28px 0 32px;
+  border-top: 1px solid rgba(147, 180, 255, 0.22);
+  color: #e8eefc;
 }
 
-.colophon__brand {
+.colophon__top {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
 
 .colophon__brand strong {
-  color: #e8eefc;
-  font-size: 14px;
+  display: block;
+  color: #fff;
+  font-size: 1.15rem;
   font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
 .colophon__brand span {
-  color: rgba(215, 230, 255, 0.55);
-  font-size: 12px;
+  display: block;
+  margin-top: 4px;
+  color: rgba(215, 230, 255, 0.62);
+  font-size: 14px;
+}
+
+.colophon__social {
+  display: flex;
+  gap: 8px;
+}
+
+.colophon__social a {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(157, 183, 255, 0.32);
+  border-radius: 12px;
+  color: #d7e6ff;
+}
+
+.colophon__social a:hover {
+  border-color: #e8eefc;
+  background: rgba(37, 99, 235, 0.28);
+  color: #fff;
+}
+
+.colophon svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.colophon__social svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.colophon__social svg.is-line {
+  fill: none;
+  stroke: currentColor;
+}
+
+.colophon__facts svg {
+  fill: none;
+  flex: none;
+}
+
+.colophon__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.colophon__facts a,
+.colophon__facts li > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  padding: 12px 14px;
+  border: 1px solid rgba(147, 180, 255, 0.2);
+  border-radius: 14px;
+  background: rgba(8, 16, 36, 0.72);
+  color: #fff;
+}
+
+.colophon__facts a:hover {
+  border-color: rgba(215, 230, 255, 0.7);
+  color: #fff;
+}
+
+.colophon__facts small {
+  display: block;
+  margin-bottom: 2px;
+  color: #9db7ff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.colophon__legal {
+  margin: 0;
+  color: rgba(215, 230, 255, 0.5);
+  font-size: 13px;
+  text-align: center;
 }
 
 .lightbox-backdrop {
@@ -1226,8 +1331,14 @@ body::before {
   .case-grid,
   .case--lead,
   .steps,
-  .contact__facts {
-    grid-template-columns: 1fr;
+  .contact__facts,
+  .colophon__facts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .colophon__top {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .hero-stage .hero {
@@ -1273,12 +1384,13 @@ body::before {
 
   .services,
   .work,
-  .process {
+  .process,
+  .modality {
     padding: 48px 16px;
   }
 
-  .colophon {
-    display: grid;
+  .colophon__facts {
+    grid-template-columns: 1fr;
   }
 }
 

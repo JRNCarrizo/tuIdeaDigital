@@ -6,49 +6,72 @@ const SERVICES = [
   {
     id: 'gestion',
     index: '01',
-    title: 'Sistemas a medida',
-    text: 'Una idea concreta, convertida en un sistema pensado para quien lo va a usar.',
+    title: 'Sistemas de gestión y software a medida',
+    text: 'Desarrollamos sistemas personalizados para administrar negocios, controlar procesos, organizar información y automatizar tareas. Cada solución se adapta a la forma de trabajar de cada organización.',
   },
   {
     id: 'escritorio',
     index: '02',
     title: 'Aplicaciones de escritorio',
-    text: 'Programas para Windows, instalables y listos para el uso diario.',
+    text: 'Creamos programas instalables para Windows, diseñados para trabajar de manera ágil y confiable en las tareas cotidianas.',
   },
   {
     id: 'movil',
     index: '03',
     title: 'Aplicaciones móviles',
-    text: 'La misma idea, en el teléfono, lista para usarse donde haga falta.',
+    text: 'Llevamos tus proyectos al teléfono con aplicaciones pensadas para acceder a información, gestionar operaciones y trabajar desde cualquier lugar.',
   },
   {
     id: 'comercial',
     index: '04',
-    title: 'Presencia en la web',
-    text: 'Una presencia en la web, con identidad propia, para mostrar el trabajo y recibir consultas.',
+    title: 'Desarrollo web',
+    text: 'Diseñamos y desarrollamos sitios web, plataformas y aplicaciones online para presentar servicios, conectar usuarios y gestionar operaciones desde internet.',
   },
 ]
 
 const STEPS = [
   {
     index: '01',
-    title: 'Descubrimiento',
-    text: 'Se escucha la idea: quién la va a usar y qué tiene que lograr la primera versión.',
+    title: 'Análisis y descubrimiento',
+    text: 'Conocemos tu idea, entendemos la necesidad y analizamos qué tiene que resolver el software, quiénes lo van a utilizar y cómo debería funcionar.',
   },
   {
     index: '02',
-    title: 'Alcance',
-    text: 'Se define la primera versión y la plataforma: web, escritorio, móvil o las tres.',
+    title: 'Planificación y alcance',
+    text: 'Definimos las funcionalidades, las prioridades y la tecnología más adecuada. Establecemos qué incluirá la primera versión y cómo se desarrollará.',
   },
   {
     index: '03',
-    title: 'Desarrollo',
-    text: 'El sistema se construye por etapas, con avances que ya se pueden probar.',
+    title: 'Diseño y desarrollo',
+    text: 'Construimos la solución por etapas, compartiendo avances y habilitando pruebas para validar que cada funcionalidad responda a lo esperado.',
   },
   {
     index: '04',
-    title: 'Puesta en marcha',
-    text: 'Queda un producto en uso, con una base clara para seguir creciendo.',
+    title: 'Implementación y evolución',
+    text: 'Ponemos el software en funcionamiento y acompañamos su evolución con mejoras, nuevas funcionalidades y adaptaciones según las necesidades del proyecto.',
+  },
+]
+
+const MODES = [
+  {
+    index: '01',
+    title: 'Propuestas personalizadas',
+    text: 'Evaluamos cada necesidad y definimos una propuesta acorde al alcance del desarrollo.',
+  },
+  {
+    index: '02',
+    title: 'Desarrollo por etapas',
+    text: 'Organizamos el trabajo en etapas para avanzar de manera ordenada y validar los resultados.',
+  },
+  {
+    index: '03',
+    title: 'Soluciones escalables',
+    text: 'Diseñamos cada proyecto contemplando la posibilidad de incorporar nuevas funcionalidades y mejoras en el futuro.',
+  },
+  {
+    index: '04',
+    title: 'Acompañamiento',
+    text: 'La implementación y las necesidades posteriores se pueden contemplar dentro de la propuesta de trabajo.',
   },
 ]
 
@@ -90,6 +113,7 @@ function ServiceArt({ id }) {
 const NAV = [
   { id: 'servicios', label: 'Servicios' },
   { id: 'proceso', label: 'Proceso' },
+  { id: 'modalidad', label: 'Modalidad' },
   { id: 'contacto', label: 'Contacto' },
 ]
 
@@ -97,7 +121,6 @@ export default function PortfolioPage({ profile }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('inicio')
-  const [toastMessage, setToastMessage] = useState('')
   const year = new Date().getFullYear()
 
   useEffect(() => {
@@ -136,11 +159,6 @@ export default function PortfolioPage({ profile }) {
     }
   }, [menuOpen])
 
-  function showToast(message) {
-    setToastMessage(message)
-    window.setTimeout(() => setToastMessage(''), 2200)
-  }
-
   function goTo(id) {
     setMenuOpen(false)
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -153,7 +171,6 @@ export default function PortfolioPage({ profile }) {
   return (
     <div className="firm">
       <a className="skip" href="#contenido">Saltar al contenido</a>
-      {toastMessage && <div className="toast" role="status">{toastMessage}</div>}
 
       <header className={`topbar${scrolled ? ' is-scrolled' : ''}`}>
         <div className="topbar__inner">
@@ -220,13 +237,10 @@ export default function PortfolioPage({ profile }) {
         <section className="hero-stage" id="inicio">
           <div className="hero">
             <div className="hero__copy">
-              <p className="kicker">Desarrollo de software</p>
-              <h1>Cualquier idea, hecha a medida.</h1>
+              <p className="kicker">Desarrollo de software a medida.</p>
+              <h1>De una idea a una solución real.</h1>
               <p className="lede">
-                La convertimos en software que se puede usar: en la computadora, en el teléfono o en la web.
-              </p>
-              <p className="audience">
-                El punto de partida es la idea. El formato se define después.
+                Transformamos necesidades e ideas en herramientas digitales diseñadas para funcionar, simplificar procesos y resolver problemas reales.
               </p>
               <div className="hero__actions">
                 <a className="cta" href={whatsappHref} target="_blank" rel="noreferrer">
@@ -245,8 +259,8 @@ export default function PortfolioPage({ profile }) {
         <section className="services" id="servicios" aria-labelledby="services-title">
           <div className="section-head">
             <p className="kicker">Servicios</p>
-            <h2 id="services-title">Qué se puede encargar.</h2>
-            <p>Cuatro formas de construir. El alcance sale de la idea, no de un paquete cerrado.</p>
+            <h2 id="services-title">Soluciones digitales para cada necesidad.</h2>
+            <p>Desarrollamos herramientas digitales a medida, desde sistemas de gestión hasta aplicaciones y plataformas web.</p>
           </div>
           <div className="service-grid">
             {SERVICES.map((service) => (
@@ -263,7 +277,8 @@ export default function PortfolioPage({ profile }) {
         <section className="process" id="proceso" aria-labelledby="process-title">
           <div className="section-head">
             <p className="kicker">Proceso</p>
-            <h2 id="process-title">De la idea al producto en uso.</h2>
+            <h2 id="process-title">De la idea al producto en funcionamiento.</h2>
+            <p>Cada proyecto tiene su propio camino. Trabajamos por etapas para transformar una necesidad en una solución concreta.</p>
           </div>
           <ol className="steps">
             {STEPS.map((step) => (
@@ -276,16 +291,33 @@ export default function PortfolioPage({ profile }) {
           </ol>
         </section>
 
+        <section className="modality" id="modalidad" aria-labelledby="modality-title">
+          <div className="section-head">
+            <p className="kicker">Modalidad de trabajo</p>
+            <h2 id="modality-title">Cada proyecto tiene su propio alcance.</h2>
+            <p>No trabajamos con soluciones genéricas ni paquetes predefinidos. Cada desarrollo se plantea según las necesidades, funcionalidades y objetivos del proyecto.</p>
+          </div>
+          <div className="service-grid">
+            {MODES.map((mode) => (
+              <article key={mode.index}>
+                <span>{mode.index}</span>
+                <h3>{mode.title}</h3>
+                <p>{mode.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="contact" id="contacto" aria-labelledby="contact-title">
           <div className="contact__panel">
-            <p className="kicker kicker--light">Contacto</p>
-            <h2 id="contact-title">Cuéntenos qué idea quiere construir.</h2>
+            <p className="kicker kicker--light">Hablemos de tu proyecto</p>
+            <h2 id="contact-title">¿Tenés una idea? Hagámosla realidad.</h2>
             <p className="contact__lead">
-              La primera reunión sirve para entender la idea. Sin compromiso y sin un paquete definido de antemano.
+              Contame qué necesitás, qué problema querés resolver o qué proyecto tenés en mente. Podemos empezar desde cero.
             </p>
             <div className="contact__actions">
               <a className="cta" href={whatsappHref} target="_blank" rel="noreferrer">
-                <span>Escribir por WhatsApp</span>
+                <span>Escribime por WhatsApp</span>
                 <i aria-hidden="true">→</i>
               </a>
               {profile.email && (
@@ -294,38 +326,66 @@ export default function PortfolioPage({ profile }) {
                 </a>
               )}
             </div>
-            <dl className="contact__facts">
-              {profile.phone && (
-                <div>
-                  <dt>Teléfono</dt>
-                  <dd>
-                    <button type="button" onClick={() => navigator.clipboard.writeText(profile.phone).then(() => showToast('Teléfono copiado'))}>
-                      {profile.phone}
-                    </button>
-                  </dd>
-                </div>
-              )}
-              {profile.location && (
-                <div>
-                  <dt>Base</dt>
-                  <dd>{profile.location}</dd>
-                </div>
-              )}
-              <div>
-                <dt>Redes</dt>
-                <dd>
-                  {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
-                  {profile.github && <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>}
-                </dd>
-              </div>
-            </dl>
           </div>
           <footer className="colophon">
-            <span className="colophon__brand">
-              <strong>Tu idea digital</strong>
-              <span>JRNCarrizo</span>
-            </span>
-            <span>© {year}</span>
+            <div className="colophon__top">
+              <div className="colophon__brand">
+                <strong>Tu idea digital</strong>
+                <span>JRNCarrizo · Desarrollo de software a medida</span>
+              </div>
+              <div className="colophon__social">
+                {profile.linkedin && (
+                  <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24"><path d="M6.5 9H4V20h2.5V9zM5.2 4a1.6 1.6 0 1 0 .1 3.2A1.6 1.6 0 0 0 5.2 4zM20 20h-2.5v-5.6c0-1.5-.6-2.5-2-2.5-1 0-1.6.7-1.9 1.3-.1.2-.1.6-.1.9V20H11V9h2.4v1.6c.5-.8 1.4-1.8 3.3-1.8 2.4 0 4.3 1.6 4.3 4.9V20z" /></svg>
+                  </a>
+                )}
+                {profile.github && (
+                  <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.6s.8-.3 2.8 1a9.7 9.7 0 0 1 5 0c2-1.3 2.8-1 2.8-1a3.6 3.6 0 0 1 .1 2.6 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2.2z" /></svg>
+                  </a>
+                )}
+                {profile.instagram && (
+                  <a href={profile.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
+                    <svg className="is-line" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" /><circle cx="12" cy="12" r="3.5" /><circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none" /></svg>
+                  </a>
+                )}
+              </div>
+            </div>
+            <ul className="colophon__facts">
+              {profile.email && (
+                <li>
+                  <a href={`mailto:${profile.email}`}>
+                    <svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="m4.5 7.5 7.5 5.5 7.5-5.5" /></svg>
+                    <span><small>Correo</small>{profile.email}</span>
+                  </a>
+                </li>
+              )}
+              {profile.phone && (
+                <li>
+                  <a href={`tel:${profile.phone.replace(/[^\d+]/g, '')}`}>
+                    <svg viewBox="0 0 24 24"><path d="M8 3.5h2.2l1.2 3.2-1.8 1.1a12 12 0 0 0 5.6 5.6l1.1-1.8 3.2 1.2V15a2 2 0 0 1-2.2 2A14.5 14.5 0 0 1 6 5.7 2 2 0 0 1 8 3.5z" /></svg>
+                    <span><small>Teléfono</small>{profile.phone}</span>
+                  </a>
+                </li>
+              )}
+              {profile.whatsapp && (
+                <li>
+                  <a href={whatsappHref} target="_blank" rel="noreferrer">
+                    <svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 0-6.9 12l-.6 3.2 3.3-.6A8 8 0 1 0 12 4z" /><path d="M9.2 10.2c.2 1.4 1.6 2.9 3.1 3.4l.8-.8c.2-.2.4-.2.6-.1l1.5.6c.2.1.3.4.2.6-.2.7-.9 1.2-1.6 1.1-2.2-.2-4.6-2.4-5.2-4.6-.2-.7.2-1.4.9-1.7.2-.1.4 0 .5.2l.6.8c.1.2.1.4-.1.5l-.3.2z" /></svg>
+                    <span><small>WhatsApp</small>Escribir ahora</span>
+                  </a>
+                </li>
+              )}
+              {profile.location && (
+                <li>
+                  <span>
+                    <svg viewBox="0 0 24 24"><path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" /><circle cx="12" cy="11" r="2.2" /></svg>
+                    <span><small>Base</small>{profile.location}</span>
+                  </span>
+                </li>
+              )}
+            </ul>
+            <p className="colophon__legal">© {year} Tu idea digital</p>
           </footer>
         </section>
       </main>

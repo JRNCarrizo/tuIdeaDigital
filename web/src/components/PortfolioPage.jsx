@@ -238,7 +238,7 @@ export default function PortfolioPage({ profile }) {
           <div className="hero">
             <div className="hero__copy">
               <p className="kicker">Desarrollo de software a medida.</p>
-              <h1>De una idea a una solución real.</h1>
+              <h1>De tu idea a una solución real.</h1>
               <p className="lede">
                 Transformamos necesidades e ideas en herramientas digitales diseñadas para funcionar, simplificar procesos y resolver problemas reales.
               </p>

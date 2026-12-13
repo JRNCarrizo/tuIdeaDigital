@@ -745,6 +745,12 @@ body::before {
   stroke-linecap: round;
 }
 
+.step-art {
+  width: 52px;
+  height: 38px;
+  margin: 0 auto 14px;
+}
+
 .service-grid span,
 .steps span {
   color: #9db7ff;

@@ -75,6 +75,77 @@ const MODES = [
   },
 ]
 
+function StepArt({ index }) {
+  if (index === '02') {
+    return (
+      <svg className="service-art step-art" viewBox="0 0 48 36" aria-hidden="true">
+        <path d="M8 12h8M8 12v8M40 12h-8M40 12v8M8 26h8M8 26v-8M40 26h-8M40 26v-8" />
+        <path d="M18 18h12" />
+      </svg>
+    )
+  }
+  if (index === '03') {
+    return (
+      <svg className="service-art step-art" viewBox="0 0 48 36" aria-hidden="true">
+        <path d="M8 24 24 31 40 24" />
+        <path d="M8 18 24 25 40 18" />
+        <path d="M8 12 24 19 40 12 24 5z" />
+      </svg>
+    )
+  }
+  if (index === '04') {
+    return (
+      <svg className="service-art step-art" viewBox="0 0 48 36" aria-hidden="true">
+        <path d="M10 26c6-2 10-8 12-14" />
+        <path d="M22 10h8v8" />
+        <circle cx="12" cy="26" r="2.2" />
+      </svg>
+    )
+  }
+  return (
+    <svg className="service-art step-art" viewBox="0 0 48 36" aria-hidden="true">
+      <circle cx="20" cy="16" r="7" />
+      <path d="m25.5 21.5 8 8" />
+    </svg>
+  )
+}
+
+function ModeArt({ index }) {
+  if (index === '02') {
+    return (
+      <svg className="service-art step-art" viewBox="0 0 48 36" aria-hidden="true">
+        <path d="M7 28h9v-7h9v-7h9v-7h7" />
+      </svg>
+    )
+  }
+  if (index === '03') {
+    return (
+      <svg className="service-art step-art" viewBox="0 0 48 36" aria-hidden="true">
+        <rect x="8" y="20" width="7" height="10" rx="1.5" />
+        <rect x="20.5" y="13" width="7" height="17" rx="1.5" />
+        <rect x="33" y="6" width="7" height="24" rx="1.5" />
+      </svg>
+    )
+  }
+  if (index === '04') {
+    return (
+      <svg className="service-art step-art" viewBox="0 0 48 36" aria-hidden="true">
+        <circle cx="16" cy="12" r="3.2" />
+        <circle cx="32" cy="12" r="3.2" />
+        <path d="M9 27c.8-4.4 3.2-6.4 7-6.4s6.2 2 7 6.4" />
+        <path d="M25 27c.8-4.4 3.2-6.4 7-6.4s6.2 2 7 6.4" />
+      </svg>
+    )
+  }
+  return (
+    <svg className="service-art step-art" viewBox="0 0 48 36" aria-hidden="true">
+      <path d="M14 8h14l8 8v14H14z" />
+      <path d="M28 8v8h8" />
+      <path d="M20 22h12" />
+    </svg>
+  )
+}
+
 function ServiceArt({ id }) {
   if (id === 'escritorio') {
     return (
@@ -283,6 +354,7 @@ export default function PortfolioPage({ profile }) {
           <ol className="steps">
             {STEPS.map((step) => (
               <li key={step.index}>
+                <StepArt index={step.index} />
                 <span>{step.index}</span>
                 <h3>{step.title}</h3>
                 <p>{step.text}</p>
@@ -300,6 +372,7 @@ export default function PortfolioPage({ profile }) {
           <div className="service-grid">
             {MODES.map((mode) => (
               <article key={mode.index}>
+                <ModeArt index={mode.index} />
                 <span>{mode.index}</span>
                 <h3>{mode.title}</h3>
                 <p>{mode.text}</p>

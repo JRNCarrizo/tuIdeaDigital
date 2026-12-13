@@ -1,0 +1,102 @@
+{
+  "label": "Proyectos",
+  "title": "Proyectos hechos para usarse.",
+  "intro": "Cada proyecto parte de una necesidad concreta y toma su propia forma: desde aplicaciones de escritorio hasta sistemas para organizar ventas, stock y tareas.",
+  "projects": [
+    {
+      "id": "studio-live",
+      "title": "Studio Live",
+      "category": "Aplicación de escritorio",
+      "summary": "Un estudio multicámara que conecta celulares como cámaras y permite grabar cada toma y armar una producción desde una sola consola.",
+      "description": "Estudio multicámara local: celulares como cámaras por WebRTC, grabación ISO por pista y mezcla en programa, con archivos o en vivo.",
+      "stack": ["Electron", "React", "Capacitor"],
+      "demoUrl": "",
+      "repoUrl": "",
+      "featured": true,
+      "order": 1,
+      "images": ["images/multicam-1.png", "images/multicam-2.png"],
+      "image": "images/multicam-1.png"
+    },
+    {
+      "id": "catalogo-productos",
+      "title": "Catálogo de productos",
+      "category": "Web · Gestión comercial",
+      "summary": "Un catálogo online para descubrir productos y preparar pedidos por WhatsApp, acompañado por herramientas para administrar ventas y stock.",
+      "description": "Catálogo web con pedidos por WhatsApp y herramientas de escritorio y móvil para administrar productos, stock y pedidos.",
+      "stack": ["React", "Electron", "Vite"],
+      "demoUrl": "",
+      "repoUrl": "",
+      "featured": true,
+      "order": 2,
+      "images": ["images/vinosderemate-1.png", "images/vinosderemate-2.png"],
+      "image": "images/vinosderemate-1.png"
+    },
+    {
+      "id": "ebano-stylo",
+      "title": "Ébano Stylo",
+      "category": "Catálogo web",
+      "summary": "Una vidriera digital para presentar muebles con una identidad cuidada y facilitar la consulta de productos.",
+      "description": "Catálogo estático con administración de productos e imágenes, preparado para publicar contenido y recibir consultas.",
+      "stack": ["JavaScript", "CSS", "Netlify"],
+      "demoUrl": "",
+      "repoUrl": "",
+      "featured": true,
+      "order": 3,
+      "images": []
+    },
+    {
+      "id": "aula-media",
+      "title": "Aula Media",
+      "category": "Aplicación de escritorio",
+      "summary": "Una herramienta para que docentes preparen videos, audio y subtítulos para sus clases y los encuentren ordenados, incluso sin conexión.",
+      "description": "Aplicación de escritorio para descargar videos, audio y subtítulos, con recorte opcional y organización por carpetas.",
+      "stack": ["Electron", "JavaScript"],
+      "demoUrl": "",
+      "repoUrl": "",
+      "featured": true,
+      "order": 4,
+      "images": ["images/aulamedia-1.png", "images/aulamedia-2.png"],
+      "image": "images/aulamedia-1.png"
+    },
+    {
+      "id": "maic-mobile",
+      "title": "MAIC Mobile",
+      "category": "Aplicación móvil",
+      "summary": "Una aplicación móvil para acercar MAIC al teléfono, con modo de demostración y conexión con el servidor del sistema.",
+      "description": "Cliente móvil para Android e iOS que se comunica con MAIC Server.",
+      "stack": ["Flutter", "Android", "iOS"],
+      "demoUrl": "",
+      "repoUrl": "",
+      "featured": true,
+      "order": 5,
+      "images": []
+    },
+    {
+      "id": "bodega-stock",
+      "title": "Bodega Stock",
+      "category": "Gestión de inventario",
+      "summary": "Una plataforma de stock para acompañar el movimiento diario entre depósito y punto de venta, desde computadora o celular.",
+      "description": "Sistema de gestión de stock para bodega o distribuidora, con aplicaciones para escritorio, navegador y Android.",
+      "stack": ["React", "Capacitor", "Node.js"],
+      "demoUrl": "",
+      "repoUrl": "",
+      "featured": true,
+      "order": 6,
+      "images": ["images/stock-1.png", "images/stock-2.png", "images/stock-3.png"],
+      "image": "images/stock-1.png"
+    },
+    {
+      "id": "conciliacion",
+      "title": "Conciliación bancaria",
+      "category": "Sistema empresarial",
+      "summary": "Una herramienta para cruzar movimientos bancarios y registros contables con más claridad y menos trabajo manual.",
+      "description": "Sistema empresarial para conciliación bancaria, desarrollado con Java, Spring Boot y una interfaz web.",
+      "stack": ["Java", "Spring Boot", "React", "SQL"],
+      "demoUrl": "",
+      "repoUrl": "",
+      "featured": true,
+      "order": 7,
+      "images": []
+    }
+  ]
+}
